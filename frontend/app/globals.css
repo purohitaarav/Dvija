@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #f5f6f0;
+  --color-ink: #1b3029;
+  --color-muted: #52635a;
+  --color-card: #fffefa;
+  --color-card-foreground: var(--color-ink);
+  --color-line: #dce3d9;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
