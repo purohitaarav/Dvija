@@ -1,12 +1,124 @@
 @import "tailwindcss";
 
-@theme {
-  --color-canvas: #f5f6f0;
-  --color-ink: #1b3029;
-  --color-muted: #52635a;
-  --color-card: #fffefa;
-  --color-card-foreground: var(--color-ink);
-  --color-line: #dce3d9;
-  --font-sans: Arial, Helvetica, sans-serif;
-  --font-serif: Georgia, "Times New Roman", serif;
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --border: #e2e8f0;
+  --input: #7c8ba1;
+  --logo: #374151;
+  --primary-accent: #0d9488;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e7f5f3;
+  --primary-text: #0f6b64;
+  --secondary-accent: #2563eb;
+  --secondary: #1d4ed8;
+  --secondary-soft: #eff6ff;
+  --ring: #0f766e;
+  --danger: #b91c1c;
+  --overlay: rgb(15 23 42 / 45%);
+}
+
+.dark {
+  --background: #0b1120;
+  --foreground: #f1f5f9;
+  --card: #111c2e;
+  --muted: #192639;
+  --muted-foreground: #94a3b8;
+  --border: #233247;
+  --input: #64748b;
+  --logo: #f1f5f9;
+  --primary-accent: #2dd4bf;
+  --primary: #2dd4bf;
+  --primary-hover: #5eead4;
+  --primary-foreground: #0b1120;
+  --primary-soft: #122f38;
+  --primary-text: #5eead4;
+  --secondary-accent: #60a5fa;
+  --secondary: #93c5fd;
+  --secondary-soft: #172c47;
+  --ring: #2dd4bf;
+  --danger: #fca5a5;
+  --overlay: rgb(0 0 0 / 65%);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-logo: var(--logo);
+  --color-primary-accent: var(--primary-accent);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-text: var(--primary-text);
+  --color-secondary-accent: var(--secondary-accent);
+  --color-secondary: var(--secondary);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-ring: var(--ring);
+  --color-danger: var(--danger);
+  --color-overlay: var(--overlay);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .portal-progress {
+    appearance: none;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--border);
+    color: var(--primary-accent);
+  }
+
+  .portal-progress::-webkit-progress-bar {
+    background: var(--border);
+  }
+
+  .portal-progress::-webkit-progress-value {
+    border-radius: 999px;
+    background: var(--primary-accent);
+  }
+
+  .portal-progress::-moz-progress-bar {
+    border-radius: 999px;
+    background: var(--primary-accent);
+  }
+}
+
+@keyframes roadmap-reveal {
+  from { transform: translateY(0.25rem); }
+  to { transform: translateY(0); }
+}
+
+@keyframes roadmap-progress {
+  from { opacity: 0.55; transform: scaleX(0.96); }
+  to { opacity: 1; transform: scaleX(1); }
 }
